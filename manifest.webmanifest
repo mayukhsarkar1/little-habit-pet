@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "Little Habit — Pet + Pocket Helper",
+  "short_name": "Little Habit",
+  "description": "A personal pet that helps with small tasks, reminders, and memories.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ed",
+  "theme_color": "#f5f2e8",
+  "icons": [
+    { "src": "./assets/pet/frog-watch.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ]
+}
