@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e8">
+  <meta name="description" content="A friendly pixel pet that helps with small tasks, reminders, and memories. Your pet stays on your device.">
+  <title>Little Habit — your pet, your helper</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#pet" aria-label="Little Habit home">
+        <span class="brand-mark">✿</span><span><strong>little habit</strong><small>pet + pocket helper</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="pet"><span>◉</span> My pet</button>
+        <button class="nav-item" data-page="helper"><span>✳</span> Helper</button>
+        <button class="nav-item" data-page="tasks"><span>☷</span> Tasks <b id="task-count" class="nav-count">0</b></button>
+        <button class="nav-item" data-page="memories"><span>♡</span> Memories</button>
+        <button class="nav-item" data-page="sounds"><span>♫</span> Sounds</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-dot"></span><span><strong>Your pet is yours</strong><small>Saved on this device</small></span></div>
+        <button class="text-button" id="backup-btn">Download a backup</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow" id="date-label">YOUR LITTLE CORNER</p><h1 id="page-title">A little company for your day</h1></div>
+        <button class="avatar-button" id="rename-open" title="Rename your pet"><img src="./assets/pet/frog-watch.png" alt=""><span id="pet-name-top">Miso</span><span aria-hidden="true">⌄</span></button>
+      </header>
+
+      <section class="page active" id="page-pet" aria-labelledby="page-title">
+        <div class="pet-grid">
+          <article class="pet-card card">
+            <div class="scene" id="scene">
+              <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+              <div class="speech-bubble" id="pet-line" aria-live="polite">Ribbit! Glad you’re here.</div>
+              <button class="pet-sprite idle" id="pet-sprite" aria-label="Your pixel frog pet. Drag to move it."><img id="pet-image" src="./assets/pet/frog-watch.png" alt="Pixel frog wearing a watch"></button>
+              <div class="ground"></div>
+              <span class="scene-hint">drag me around ✦</span>
+            </div>
+            <div class="pet-card-footer">
+              <div><span class="mood-label" id="mood-label">FEELING CONTENT</span><h2 id="pet-greeting">Hey, Friend!</h2><p id="pet-caption">A small check-in can make the day feel softer.</p></div>
+              <button class="round-button" id="pet-tap" aria-label="Give your pet a little tap">♡</button>
+            </div>
+            <div class="care-actions">
+              <button class="care-button" data-care="feed"><span>🥕</span><strong>Snack</strong></button>
+              <button class="care-button" data-care="play"><span>✦</span><strong>Play</strong></button>
+              <button class="care-button" data-care="nap"><span>☾</span><strong>Nap</strong></button>
+              <button class="care-button" data-care="praise"><span>♡</span><strong>Praise</strong></button>
+              <button class="care-button" data-care="tap"><span>☝</span><strong>Tap</strong></button>
+              <button class="care-button" data-care="discourage"><span>↺</span><strong>Try again</strong></button>
+            </div>
+          </article>
+
+          <div class="right-stack">
+            <article class="card needs-card">
+              <div class="section-heading"><div><p class="eyebrow">A QUICK CHECK-IN</p><h2>How’s your little pal?</h2></div><span class="sparkle">✳</span></div>
+              <div class="need-row"><div class="need-title"><span>🍓</span><strong>Fullness</strong><span id="fullness-value">78%</span></div><div class="meter"><i id="fullness-meter"></i></div></div>
+              <div class="need-row"><div class="need-title"><span>⚡</span><strong>Energy</strong><span id="energy-value">82%</span></div><div class="meter energy"><i id="energy-meter"></i></div></div>
+              <div class="need-row"><div class="need-title"><span>☀</span><strong>Joy</strong><span id="joy-value">80%</span></div><div class="meter joy"><i id="joy-meter"></i></div></div>
+              <p class="small-note">Little needs drift while this page is open. Give your pet care to help them feel good.</p>
+            </article>
+
+            <article class="card today-card">
+              <div class="section-heading"><div><p class="eyebrow">YOUR DAY, GENTLY</p><h2>One small next step</h2></div><span class="step-icon">↗</span></div>
+              <p class="today-copy" id="today-copy">You don’t have to do everything at once. What’s one thing you want to remember?</p>
+              <button class="inline-link" data-go="tasks">Open your task list <span>→</span></button>
+            </article>
+
+            <article class="card helper-prompt">
+              <div class="helper-icon">✳</div><div><strong>Need a hand?</strong><p>Ask your pet to remember something, start a focus timer, or make a task.</p><button class="inline-link" data-go="helper">Talk to your helper <span>→</span></button></div>
+            </article>
+          </div>
+        </div>
+        <article class="card personality-card"><div><p class="eyebrow">A PET WITH YOUR VIBE</p><h2>How should <span class="pet-name-inline">Miso</span> feel?</h2><p>These choices shape how your pet responds to you.</p></div><div class="trait"><label for="trait-sociability">Sociable</label><input id="trait-sociability" type="range" min="0" max="100" value="62"><span>shy <i>↔</i> chatty</span></div><div class="trait"><label for="trait-playfulness">Playful</label><input id="trait-playfulness" type="range" min="0" max="100" value="68"><span>calm <i>↔</i> bouncy</span></div><div class="trait"><label for="trait-sensitivity">Sensitive</label><input id="trait-sensitivity" type="range" min="0" max="100" value="55"><span>steady <i>↔</i> tender</span></div></article>
+      </section>
+
+      <section class="page" id="page-helper" aria-label="Pet helper">
+        <div class="workspace-grid">
+          <article class="card chat-card">
+            <div class="section-heading"><div><p class="eyebrow">YOUR POCKET HELPER</p><h2>What’s on your mind?</h2></div><span class="helper-icon">✳</span></div>
+            <p class="small-note">Your pet can save notes, remember preferences, add tasks, and run a focus timer. It works locally without an account or AI key.</p>
+            <div class="chat-log" id="chat-log" aria-live="polite"></div>
+            <div class="quick-prompts"><button data-prompt="Help">What can you do?</button><button data-prompt="Add task water the plants">Add a task</button><button data-prompt="Focus 25 minutes">Focus timer</button></div>
+            <form id="chat-form" class="chat-form"><label class="sr-only" for="chat-input">Message your pet</label><input id="chat-input" autocomplete="off" placeholder="Tell me what you need…"><button aria-label="Send message">↑</button></form>
+            <p class="small-note">For reliable reminders, keep this page open. Your browser may pause timers in the background.</p>
+          </article>
+          <aside class="right-stack">
+            <article class="card example-card"><p class="eyebrow">TRY SAYING</p><button class="example" data-prompt="My name is Noor">“My name is Noor”</button><button class="example" data-prompt="I like painting">“I like painting”</button><button class="example" data-prompt="Remind me to stretch in 10 minutes">“Remind me to stretch in 10 minutes”</button><button class="example" data-prompt="What do I like?">“What do I like?”</button></article>
+            <article class="card focus-card"><div class="focus-ring" id="focus-ring"><span id="focus-time">25:00</span></div><div><p class="eyebrow">FOCUS TOGETHER</p><h2>One thing at a time</h2><p class="small-note" id="focus-caption">Your pet can sit with you while you work.</p><button class="primary-button" id="focus-start">Start 25 minutes</button></div></article>
+            <article class="card note-card"><p class="eyebrow">A NOTE TO YOURSELF</p><textarea id="quick-note" rows="3" placeholder="Save a thought for later…"></textarea><button class="inline-link" id="save-note">Save this note <span>→</span></button></article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-tasks" aria-label="Tasks and reminders">
+        <div class="workspace-grid">
+          <article class="card list-card"><div class="section-heading"><div><p class="eyebrow">A GENTLE PLAN</p><h2>Your tasks</h2></div><span class="step-icon">☷</span></div><p class="small-note">Tasks are saved on this device and grouped by who is visiting.</p><form id="task-form" class="task-form"><input id="task-title" required maxlength="120" placeholder="What would you like to do?"><input id="task-due" type="datetime-local" aria-label="Optional due date"><button class="primary-button">Add task</button></form><div id="task-list" class="task-list"></div></article>
+          <aside class="right-stack"><article class="card example-card"><p class="eyebrow">QUICK IDEAS</p><p>Try “Remind me to stretch in 10 minutes” in Helper, or add a task here and choose a due time.</p><button class="inline-link" data-go="helper">Ask your pet to add one <span>→</span></button></article><article class="card note-card"><p class="eyebrow">VISITOR</p><label for="visitor-name">Who’s here?</label><input id="visitor-name" placeholder="Friend"><p class="small-note">Memory and tasks are kept separately for each visitor name.</p></article></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-memories" aria-label="Pet memories">
+        <div class="workspace-grid"><article class="card list-card"><div class="section-heading"><div><p class="eyebrow">LITTLE THINGS TO KEEP</p><h2>What your pet remembers</h2></div><span class="heart-icon">♡</span></div><p class="small-note">Your pet remembers things you choose to share. You can remove any memory whenever you like.</p><form id="memory-form" class="task-form"><input id="memory-text" required maxlength="180" placeholder="Add a memory or preference"><button class="primary-button">Remember</button></form><div id="memory-list" class="memory-list"></div></article><aside class="right-stack"><article class="card example-card"><p class="eyebrow">SAY IT IN CHAT</p><p>“My favorite snack is mango.”</p><p>“I’m working on a science project.”</p><p>Ask: “What’s my favorite snack?”</p></article></aside></div>
+      </section>
+
+      <section class="page" id="page-sounds" aria-label="Pet sounds">
+        <div class="workspace-grid"><article class="card list-card"><div class="section-heading"><div><p class="eyebrow">GIVE YOUR PET A VOICE</p><h2>Sounds</h2></div><span class="sound-icon">♫</span></div><p class="small-note">Upload your own sound clips later, then assign one to an action. Audio stays in this browser on this device.</p><label class="upload-zone" for="sound-upload"><span class="upload-icon">↑</span><strong>Choose sound files</strong><small>MP3, WAV, OGG, M4A, or another browser-supported audio format</small><input id="sound-upload" type="file" accept="audio/*" multiple></label><div id="sound-list" class="sound-list"></div></article>
+          <aside class="right-stack"><article class="card example-card"><p class="eyebrow">OPTIONAL ACTION SOUNDS</p><p class="small-note">After uploading clips, choose which sound your pet plays for each action.</p><div class="sound-map" id="sound-map"></div></article><article class="card note-card"><p class="eyebrow">YOUR DATA</p><p class="small-note">Sounds and pet memories are stored in this browser, not sent to the site owner. Download a backup from the lower left to save your pet data.</p></article></aside>
+        </div>
+      </section>
+
+      <footer class="footer-note">A tiny companion for kinder routines. Your pet’s notes and sounds stay on this device.</footer>
+    </main>
+  </div>
+
+  <dialog id="rename-dialog" class="modal"><form method="dialog" id="rename-form"><button class="modal-close" value="cancel" aria-label="Close">×</button><p class="eyebrow">MAKE THEM YOURS</p><h2>Name your pet</h2><label for="rename-input">Pet name</label><input id="rename-input" maxlength="32" value="Miso" required><div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="rename-save" value="default">Save name</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
